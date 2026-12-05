@@ -16,11 +16,11 @@
    COLOUR and TYPE: white page, UTS navy for the verdict and headings, UTS orange for actions; Poppins as on the UTS site
    LAYOUT: white header with underline tabs; results form left, sticky verdict right; one column and a bottom result bar under 900px */
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#0b1220);--card:light-dark(#fff,#111b2e);--field:light-dark(#fff,#0e1729);--ink:light-dark(#0e1e36,#e7edf7);--mute:light-dark(#5b6779,#9badc6);
---line:light-dark(#e2e7ee,#24344d);--line2:light-dark(#c9d2de,#33476a);--navy:#0b2d5e;--navyInk:light-dark(#0b2d5e,#b4cbf0);--or:#ff6427;--orInk:light-dark(#c2410c,#ff9a6b);
+--bg:light-dark(#f3f6fa,#08111f);--card:light-dark(#fff,#101d33);--field:light-dark(#fff,#0c182b);--ink:light-dark(#0e1e36,#e7edf7);--mute:light-dark(#5b6779,#9badc6);
+--line:light-dark(#d9e1ec,#22344f);--line2:light-dark(#d0d9e5,#33476a);--navy:#0b2d5e;--band:light-dark(#0b2d5e,#0a1f40);--navyInk:light-dark(#0b2d5e,#b4cbf0);--or:#ff6427;--orInk:light-dark(#c2410c,#ff9a6b);
 --ok:light-dark(#0b7046,#5fd6a0);--okb:light-dark(#e3f5ec,#0e2c22);--no:light-dark(#b42318,#ff8f80);--nob:light-dark(#fdecea,#371613);
 --rv:light-dark(#8a5300,#f3bb5a);--rvb:light-dark(#fff3dc,#30240d);--soft:light-dark(#f5f7fa,#0e1729);
---shadow:0 1px 2px rgb(16 24 40/.05),0 8px 24px rgb(16 24 40/.06)}
+--shadow:0 1px 2px rgb(16 24 40/.03)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -28,14 +28,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,syste
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(22px,3vw,40px) max(5vw,16px) clamp(40px,5vw,72px)}
 h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
-.top{background:var(--bg);border-bottom:1px solid var(--line);padding:clamp(24px,3.5vw,44px) max(5vw,16px) 0}
-.top h1{font-size:clamp(30px,4vw,44px);font-weight:700;color:var(--navyInk)}
-.top .kick{margin:0 0 8px;color:var(--orInk);font-weight:600;font-size:15px}
-.top .sub{max-width:64ch;color:var(--mute);margin:10px 0 18px}
-.tabs{display:flex;flex-wrap:wrap;gap:4px 28px}
-.tabs a{color:var(--mute);text-decoration:none;padding:12px 2px;font-weight:500;min-height:44px;border-bottom:3px solid transparent;margin-bottom:-1px}
-.tabs a:hover{color:var(--ink)}
-.tabs a[aria-current=page]{color:var(--navyInk);border-bottom-color:var(--or);font-weight:600}
+.top{background:var(--band);color:#fff;padding:clamp(28px,4vw,52px) max(5vw,16px) 0}
+.top h1{font-size:clamp(32px,4.4vw,48px);font-weight:700;color:#fff}
+.top .kick{margin:0 0 8px;color:#ffb08f;font-weight:500}
+.top .sub{max-width:62ch;color:#cfdbee;margin:12px 0 24px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a{color:#dce6f5;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:500;min-height:44px}
+.tabs a:hover{color:#fff;background:rgb(255 255 255/.06)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px);box-shadow:var(--shadow)}
@@ -88,6 +88,12 @@ button.x:hover{background:var(--nob);color:var(--no)}
 .meter.ok b{color:#86e7b8}.meter.no b{color:#ffb0a5}
 .meter small{font-size:11px;font-weight:600;color:#ffb08f;margin-left:4px}
 .cards{display:grid;gap:14px;margin-top:14px}
+.rec{border:2px solid var(--line2)}.rec.FIS,.rec.FIA{border-color:light-dark(#9fd8bd,#1d5a40)}.rec.none{border-color:light-dark(#f2b8b1,#6a2a24)}.rec.review{border-color:light-dark(#f0cf8f,#5e4718)}
+.rec .lead{font-size:20px;font-weight:600;line-height:1.25;margin:10px 0 4px;color:var(--navyInk)}
+.rec p{margin:4px 0 0;font-size:15px}
+.rec .gl{font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 4px}
+.card.rec ul{list-style:disc;margin:0;padding-left:20px;font-size:15px}.card.rec ol{margin:0;padding-left:22px;font-size:15px}.card.rec li{border:0;padding:2px 0;margin:2px 0}.card.rec li::before{content:none}.card.rec li::marker{color:var(--mute)}
+.rec .alt{color:var(--mute)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
 .card header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .card h3{font-size:18px;font-weight:600}
@@ -104,7 +110,7 @@ button.x:hover{background:var(--nob);color:var(--no)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .chips .sp{flex:1}
 .chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
 table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
 th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr:last-child td{border-bottom:0}
@@ -320,31 +326,58 @@ function evaluate(q,rows){
   const L=[...best.values()];
   if(!L.length){const e={status:'empty',checks:[{ok:null,t:'Enter subjects and grades to see the result'}]};return{fia:e,fis:e,info:'',short:'—',warn,pending}}
   const isM=x=>cat(q,x)==='Maths',isS=x=>cat(q,x)==='Science',isE=x=>ENG.has(x.n)||x.code==='1119';
-  const m=L.filter(isM).sort((a,b)=>a.i-b.i);let fia,fis,info,short,meters=[];
+  const m=L.filter(isM).sort((a,b)=>a.i-b.i);let fia,fis,info,short,meters=[];const gA=[],gS=[],fx=new Set();const pl=(n,w)=>`${n} more ${w}${n>1?'s':''}`;
   if(q==='UEC'){
     const pool=L.filter(x=>x.i<=5&&(S.eng||!isE(x))),eng=L.find(isE),eOk=!!eng&&eng.i<=7;
     const cB={ok:pool.length>=3,t:`Grade B or better in three subjects${S.eng?'':' (English counted separately)'}: has ${pool.length}`,s:`Only ${pool.length} at Grade B (needs 3)`};
     const cE={ok:eOk,t:eng?`English at Grade C or better: ${eng.g}${eOk?'':' is below C'}`:'English at Grade C or better: not entered',s:eng?'English below C':'English not entered'};
     const mB=m.find(x=>x.i<=5),sB=L.filter(x=>isS(x)&&x.i<=5);fia=[cB,cE];fis=[cB,mCheck(m,mB,'Grade B','Mathematics'),sCheck(sB,'Grade B'),cE];
     meters=[{l:'Grade B or better',v:`${pool.length} of 3`,ok:pool.length>=3},{l:'English (C or better)',v:eng?eng.g:'—',ok:eOk},{l:'Mathematics',v:mB?mB.g:'—',ok:!!mB,f:1},{l:'Science subjects',v:`${sB.length} of 2`,ok:sB.length>=2,f:1}];
+    if(pool.length<3){const t=pl(3-pool.length,'subject')+' at Grade B';gA.push(t);gS.push(t);fx.add('more')}
+    if(!eOk){gA.push('Grade C or better in English');gS.push('Grade C or better in English');fx.add('eng')}
+    if(!mB){gS.push('Grade B or better in Mathematics');fx.add('mat')}
+    if(sB.length<2){gS.push(pl(2-sB.length,'Science subject')+' at Grade B');fx.add('sci')}
     info=`${pool.length} subject(s) at Grade B or better from ${L.length} entered.`;short=`${pool.length} at B`;
   }else{
     const lvl=q==='SPM'?'credit':'Grade C',cr=L.filter(x=>x.i<=D.cmax);
     const c5={ok:cr.length>=5,t:`At least five subjects at ${lvl}${q==='SPM'?' (C or better)':' or better'}: has ${cr.length}`,s:`Only ${cr.length} at ${lvl} (needs 5)`};
     const mc=mCheck(m,m.find(x=>x.i<=D.cmax),lvl,q==='SPM'?(S.add?'Matematik or Matematik Tambahan':'Matematik'):'Mathematics');
     const mC=m.find(x=>x.i<=D.cmax),sC=cr.filter(isS);fia=[c5];fis=[c5,mc,sCheck(sC,lvl)];
+    if(cr.length<5){const t=q==='SPM'?pl(5-cr.length,'credit'):pl(5-cr.length,'subject')+' at Grade C';gA.push(t);gS.push(t);fx.add('more')}
+    if(!mC){gS.push(q==='SPM'?`a credit in Matematik${S.add?' or Matematik Tambahan':''}`:'Grade C or better in Mathematics');fx.add('mat')}
+    if(sC.length<2){gS.push(q==='SPM'?pl(2-sC.length,'Science credit'):pl(2-sC.length,'Science subject')+' at Grade C');fx.add('sci')}
     meters=[{l:q==='SPM'?'Credits':'Grade C or better',v:`${cr.length} of 5`,ok:cr.length>=5},{l:'Mathematics',v:mC?mC.g:'—',ok:!!mC,f:1},{l:'Science subjects',v:`${sC.length} of 2`,ok:sC.length>=2,f:1}];
     if(q==='SPM'&&S.pass){const bm=L.find(x=>x.code==='1103'),sj=L.find(x=>x.code==='1249'),ok=!!bm&&bm.i<=8&&!!sj&&sj.i<=8;
       const pc={ok,t:`Pass SPM (KPM): Bahasa Melayu and Sejarah at Grade E or better: BM ${bm?bm.g:'not entered'}, Sejarah ${sj?sj.g:'not entered'}`,s:(!bm||!sj)?'BM or Sejarah not entered':'BM or Sejarah not passed'};
-      fia.unshift(pc);fis.unshift(pc);meters.push({l:'BM and Sejarah',v:ok?'Passed':(!bm||!sj)?'Missing':'Not passed',ok})}
+      fia.unshift(pc);fis.unshift(pc);if(!ok){fx.add('bmsj');for(const[x,lab]of[[bm,'Bahasa Melayu'],[sj,'Sejarah']])if(!x||x.i>8){gA.unshift('a pass in '+lab);gS.unshift('a pass in '+lab)}}meters.push({l:'BM and Sejarah',v:ok?'Passed':(!bm||!sj)?'Missing':'Not passed',ok})}
     short=`${cr.length} at ${lvl}`;info=`${cr.length} ${q==='SPM'?'credit(s)':'subject(s) at Grade C or better'} from ${L.length} subject(s) entered.`;
     if(q==='SPM'){const p=L.map(x=>SPM_G[x.i][2]).filter(v=>v!=null).sort((a,b)=>a-b);
       if(p.length>=5){const a=p.slice(0,5).reduce((s,v)=>s+v,0);info+=` Best-five aggregate: ${a} points (lower is better).`;short+=` · agg ${a}`}}
   }
   const st=c=>c.every(x=>x.ok)?'yes':'no';
-  return{fia:{status:st(fia),checks:fia},fis:{status:st(fis),checks:fis},info,short,warn,pending,meters,count:L.length};
+  const pts=x=>q==='SPM'?SPM_G[x.i][2]:x.i,avg=a=>{const v=a.map(pts).filter(p=>p!=null);return v.length?v.reduce((s,p)=>s+p,0)/v.length:null};
+  const stem=avg(L.filter(x=>isM(x)||isS(x))),oth=avg(L.filter(x=>!isM(x)&&!isS(x)));
+  return{fia:{status:st(fia),checks:fia},fis:{status:st(fis),checks:fis},info,short,warn,pending,meters,count:L.length,q,gA,gS,fx:[...fx],stem,oth};
 }
 const LBL={yes:'Eligible',no:'Not eligible',review:'Review',empty:'Waiting'};
+const FIS_FOR='science, engineering and computing degrees',FIA_FOR='business, arts, humanities and social science degrees';
+function steps(ev,gaps){const q=ev.q,f=new Set(ev.fx),out=[];
+  if(q==='SPM'){
+    if(f.has('bmsj')&&gaps.some(g=>/Bahasa Melayu|Sejarah/.test(g)))out.push('Sit SPM Ulangan (SPMU) for the failed subject. SPMU is run by Lembaga Peperiksaan mid-year and offers only Bahasa Melayu, Sejarah and Matematik; registration is through SPPAT (sppat.moe.gov.my).');
+    if(f.has('mat')&&gaps.some(g=>/Matematik/.test(g)))out.push('Improve Matematik through SPM Ulangan (SPMU), which includes Matematik.');
+    if((f.has('sci')&&gaps.some(g=>/Science/.test(g)))||(f.has('more')&&gaps.some(g=>/credit/.test(g)&&!/Science|Matematik/.test(g))))out.push('Retake the other subjects in the next full SPM as a private candidate (calon persendirian), registered through Lembaga Peperiksaan.');
+  }else if(q==='UEC')out.push('Retake the subject(s) in the next UEC sitting, then reapply with the new results.');
+  else if(q==='OL')out.push('Retake the subject(s) in the next O-Level sitting, then reapply with the new results.');
+  return out}
+function recommend(ev){const a=ev.fia.status,b=ev.fis.status;
+  if(a==='empty')return null;
+  if(a==='review')return{k:'review',pill:'Refer',lead:'Refer to Admissions for an equivalence check',why:['The qualification is not SPM, SPVM, UEC or O-Level, so eligibility depends on whether it is recognised as equivalent.'],steps:['Collect the full transcript and the qualification\'s grading scale.','Record whether the student wants FIA or FIS, so Admissions can check against the right requirements.']};
+  if(b==='yes'){const diff=ev.stem==null||ev.oth==null?0:ev.stem-ev.oth,lean=diff>=(ev.q==='SPM'?2:1.5);
+    return !lean?{k:'FIS',pill:'FIS',lead:'Recommend Foundation in Science (FIS)',why:['Meets the requirements for both FIS and FIA.',diff<=0?'Mathematics and Science grades are as strong as, or stronger than, the other subjects.':'Mathematics and Science grades are close to the other subjects.',`FIS leads to ${FIS_FOR}.`],alt:`FIA is also open if the student prefers ${FIA_FOR}.`}
+      :{k:'FIA',pill:'FIA or FIS',lead:'Both open: FIA suits these results, FIS if the student aims for science',why:['Meets the requirements for both FIS and FIA.','Grades are clearly stronger in non-science subjects than in Mathematics and Science.',`FIA leads to ${FIA_FOR}.`],alt:`Choose FIS instead if the student plans ${FIS_FOR}.`}}
+  if(a==='yes')return{k:'FIA',pill:'FIA',lead:'Recommend Foundation in Arts (FIA)',why:['Meets the FIA requirements but not FIS.',`FIA leads to ${FIA_FOR}.`],gapT:'If the student wants FIS, they still need',gap:ev.gS,steps:steps(ev,ev.gS)};
+  return{k:'none',pill:'Not yet',lead:'Not yet eligible. FIA is the closer programme',why:['Does not meet the FIA or FIS requirements with the current results.'],gapT:'To qualify for FIA, the student needs',gap:ev.gA,steps:[...steps(ev,ev.gA),'Discuss other UTS entry routes with Admissions.'],note:ev.gS.length>ev.gA.length?`For FIS, they would also need: ${ev.gS.filter(g=>!ev.gA.includes(g)).join('; ')}.`:''}}
+const recShort=r=>!r?'—':r.k==='review'?'Refer to Admissions':r.k==='FIS'?'FIS (FIA also open)':r.pill==='FIA or FIS'?'FIA (FIS also open)':r.k==='FIA'?`FIA · for FIS needs ${r.gap.join(', ')}`:`Not yet · needs ${r.gap.join(', ')}`;
 function outcome(ev){const a=ev.fia.status,b=ev.fis.status;
   if(a==='empty')return{t:'Waiting for results',s:'—',k:'empty'};
   if(a==='review')return{t:'Refer for equivalence review',s:'Review',k:'review'};
@@ -370,18 +403,19 @@ function renderRows(){const q=st.q;
   if(q!=='SPM')$('#dl').innerHTML=(Q[q].subjects||[]).map(s=>`<option value="${esc(s)}">`).join('');
   $('#spmNote').hidden=q!=='SPM';
   $('#rows').innerHTML=st.rows[q].map((r,i)=>`<div class="row" data-i="${i}">${q==='SPM'?`<select class="sub${spmCode(r.s)?'':' empty'}" aria-label="Subject ${i+1}">${Q.SPM.opt(spmCode(r.s)||r.s)}</select>`:`<input class="sub" list="dl" value="${esc(r.s)}" placeholder="Subject" aria-label="Subject ${i+1}">`}<select class="gr${r.g?'':' empty'}" aria-label="Grade ${i+1}"><option value="">Grade</option>${Q[q].grades.map((g,j)=>`<option value="${g}"${g===r.g?' selected':''}>${q==='SPM'?(g==='TH'?'TH (Absent)':`${g} (${SPM_G[j][1]})`):g}</option>`).join('')}</select><span class="tag">${tag(r,i)}</span><button type="button" class="x" aria-label="Remove subject ${i+1}">&times;</button></div>`).join('')}
-function renderVerdict(){const rows=st.q==='OTHER'?[]:st.rows[st.q],ev=evaluate(st.q,rows),o=outcome(ev);
+function renderVerdict(){const rows=st.q==='OTHER'?[]:st.rows[st.q],ev=evaluate(st.q,rows),o=outcome(ev),rc=recommend(ev);
   const card=(t,c,r)=>`<article class="card ${r.status}"><header><h3>${t} <span style="color:var(--mute);font-weight:500">(${c})</span></h3><span class="pill">${LBL[r.status]}</span></header><ul>${r.checks.map(x=>`<li class="${x.ok===true?'ok':x.ok===false?'bad':'rv'}">${esc(x.t)}</li>`).join('')}</ul></article>`;
   const qn=st.q==='OTHER'?(st.oname||'Other qualification'):Q[st.q].label;
   $('#verdict').innerHTML=`<div class="head"><p class="who">${esc(st.nm||'Unnamed student')}${st.sid?' · '+esc(st.sid):''} · ${esc(qn)}</p><h2>${o.t}</h2>${ev.info?`<p class="info">${esc(ev.info)}</p>`:''}${ev.meters&&ev.meters.length?`<div class="meters" style="--n:${ev.meters.length}">${ev.meters.map(x=>`<div class="meter ${x.ok?'ok':'no'}"><span>${esc(x.l)}${x.f?'<small>FIS</small>':''}</span><b>${x.ok?'&#10003; ':''}${esc(x.v)}</b></div>`).join('')}</div>`:''}<div class="acts"><button type="button" id="copySum">Copy summary</button></div></div>
   ${ev.pending?`<p class="warn">${ev.pending} subject(s) have no grade yet and are not counted.</p>`:''}${ev.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
-  <div class="cards">${card('Foundation in Arts','FIA',ev.fia)}${card('Foundation in Science','FIS',ev.fis)}</div>`;
+  <div class="cards">${rc?`<article class="card rec ${rc.k}"><header><h3>Recommendation</h3><span class="pill ${rc.k==='none'?'no':rc.k==='review'?'review':'yes'}">${esc(rc.pill)}</span></header><p class="lead">${esc(rc.lead)}</p><ul>${rc.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${rc.alt?`<p class="alt">${esc(rc.alt)}</p>`:''}${rc.gap&&rc.gap.length?`<div class="gl">${esc(rc.gapT)}</div><ul>${rc.gap.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}${rc.note?`<p class="alt">${esc(rc.note)}</p>`:''}${rc.steps&&rc.steps.length?`<div class="gl">Suggested next steps</div><ol>${rc.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}</article>`:''}${card('Foundation in Arts','FIA',ev.fia)}${card('Foundation in Science','FIS',ev.fis)}</div>`;
   $('#mtext').textContent=o.t;$('#mdot').className='dot '+o.k;
   $('#cnt').textContent=st.q==='OTHER'?'':`${ev.count||0} subject(s) with grades`;
   $('#copySum').onclick=e=>{const nm=r=>st.q==='SPM'&&spmCode(r.s)?BY[spmCode(r.s)].ms:r.s;
     const ls=[`${st.nm||'Unnamed student'}${st.sid?' ('+st.sid+')':''} · ${qn}`,`Outcome: ${o.t}`];
     if(st.q!=='OTHER')ls.push('Results: '+rows.filter(r=>r.s&&r.g).map(r=>`${nm(r)} ${r.g}`).join(', '));
     for(const[k,r]of[['FIA',ev.fia],['FIS',ev.fis]])ls.push(`${k}: ${LBL[r.status]}`+r.checks.filter(c=>c.ok===false).map(c=>`\n  - ${c.t}`).join(''));
+    if(rc){ls.push(`Recommendation: ${rc.lead}`);if(rc.gap&&rc.gap.length)ls.push(`${rc.gapT}: ${rc.gap.join('; ')}`);if(rc.steps&&rc.steps.length)ls.push('Next steps:'+rc.steps.map(s=>`\n  - ${s}`).join(''))}
     copy(ls.join('\n'),e.target,$('#verdict'))}}
 function syncForm(){$('#nm').value=st.nm;$('#sid').value=st.sid;$('#oname').value=st.oname;
   document.querySelector(`#qseg input[value="${st.q}"]`).checked=true;
@@ -433,8 +467,8 @@ function runBatch(){const rows=parse($('#bin').value);
   $('#bcount').textContent=`${rows.length} student row(s)`;
   bres=rows.map(r=>{const q=qualOf(r[2]),subs=[];for(let i=3;i<r.length;i+=2)if(r[i]||r[i+1])subs.push({s:r[i]||'',g:r[i+1]||''});
     const ev=evaluate(q,subs),o=outcome(ev),fail=[...new Set([...ev.fia.checks,...ev.fis.checks].filter(c=>c.ok===false).map(c=>c.s))];
-    const notes=[...(q==='OTHER'?[`${r[2]||'No qualification'}: equivalence review`]:fail),...ev.warn,...(ev.pending?[`${ev.pending} subject(s) with no grade`]:[])];
-    return{name:r[0]||'',id:r[1]||'',ql:r[2]||'Not stated',ev,o,notes:notes.join('; ')}});
+    const notes=[...ev.warn,...(ev.pending?[`${ev.pending} subject(s) with no grade`]:[])];
+    return{name:r[0]||'',id:r[1]||'',ql:r[2]||'Not stated',ev,o,rec:recShort(recommend(ev)),notes:notes.join('; ')}});
   renderBatch()}
 function renderBatch(){if(!bres.length){$('#bout').innerHTML='<p class="note">No rows to check yet. Paste student rows above, then press Check all.</p>';return}
   const c={all:bres.length,fis:bres.filter(r=>r.ev.fis.status==='yes').length,fia:bres.filter(r=>r.o.s==='FIA only').length,no:bres.filter(r=>r.o.k==='no').length,rv:bres.filter(r=>r.o.k==='review').length};
@@ -443,9 +477,9 @@ function renderBatch(){if(!bres.length){$('#bout').innerHTML='<p class="note">No
   const pill=s=>`<span class="pill ${s}">${LBL[s]}</span>`;
   $('#bout').innerHTML=`<div class="stats">${[[c.all,'Students checked'],[c.fis,'Eligible for FIS (and FIA)'],[c.fia,'Eligible for FIA only'],[c.no,'Not eligible'],[c.rv,'Need equivalence review']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
   <div class="chips">${F.map(([k,l])=>`<button type="button" class="ghost" data-f="${k}" aria-pressed="${bfilter===k}">${l}</button>`).join('')}<span class="sp"></span><button type="button" id="bcopy">Copy results for Sheets</button></div>
-  <div class="tbl"><table class="stack"><thead><tr><th>Student</th><th>ID</th><th>Qualification</th><th>Count</th><th>FIA</th><th>FIS</th><th>Notes</th></tr></thead><tbody>${bres.filter(show).map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.id)}</td><td>${esc(r.ql)}</td><td style="white-space:nowrap">${esc(r.ev.short)}</td><td>${pill(r.ev.fia.status)}</td><td>${pill(r.ev.fis.status)}</td><td>${esc(r.notes)}</td></tr>`).join('')||'<tr><td colspan="7">No students in this group.</td></tr>'}</tbody></table></div>`;
+  <div class="tbl"><table class="stack"><thead><tr><th>Student</th><th>ID</th><th>Qualification</th><th>Count</th><th>FIA</th><th>FIS</th><th>Recommendation</th><th>Notes</th></tr></thead><tbody>${bres.filter(show).map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.id)}</td><td>${esc(r.ql)}</td><td style="white-space:nowrap">${esc(r.ev.short)}</td><td>${pill(r.ev.fia.status)}</td><td>${pill(r.ev.fis.status)}</td><td>${esc(r.rec)}</td><td>${esc(r.notes)}</td></tr>`).join('')||'<tr><td colspan="8">No students in this group.</td></tr>'}</tbody></table></div>`;
   $('#bout').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{bfilter=b.dataset.f;renderBatch()});
-  $('#bcopy').onclick=e=>{const t=v=>String(v).replace(/[\t\n]/g,' ');copy(['Name\tID\tQualification\tCount\tFIA\tFIS\tOutcome\tNotes',...bres.map(r=>[r.name,r.id,r.ql,r.ev.short,LBL[r.ev.fia.status],LBL[r.ev.fis.status],r.o.s,r.notes].map(t).join('\t'))].join('\n'),e.target)}}
+  $('#bcopy').onclick=e=>{const t=v=>String(v).replace(/[\t\n]/g,' ');copy(['Name\tID\tQualification\tCount\tFIA\tFIS\tOutcome\tRecommendation\tNotes',...bres.map(r=>[r.name,r.id,r.ql,r.ev.short,LBL[r.ev.fia.status],LBL[r.ev.fis.status],r.o.s,r.rec,r.notes].map(t).join('\t'))].join('\n'),e.target)}}
 $('#bin').value=store.batch??SAMPLE;$('#bnote').hidden=store.batch!=null&&store.batch!==SAMPLE;
 $('#bin').oninput=()=>{store.batch=$('#bin').value;$('#bnote').hidden=true;save()};
 $('#brun').onclick=runBatch;
