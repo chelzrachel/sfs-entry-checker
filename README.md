@@ -8,6 +8,7 @@ It is a single static page (`index.html`). There is no build step, no server and
 
 - **Single student:** enter SPM/SPVM, UEC or O-Level results and see the FIA and FIS verdict live, with each requirement ticked or crossed.
 - **Batch check:** paste rows from Google Sheets or Excel, or drop a CSV file. Results can be copied back into Sheets.
+- **Recommendation:** suggests FIS or FIA, lists exactly what is still missing, and gives next steps (for example SPM Ulangan for Bahasa Melayu, Sejarah or Matematik, or retaking other subjects as a private SPM candidate).
 - **Rules and settings:** entry requirements, grade scales and editable subject matching.
 
 ## Entry rules applied
