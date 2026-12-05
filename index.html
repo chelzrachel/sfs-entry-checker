@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foundation Entry Checker</title>
+<meta name="description" content="Check SPM, SPVM, UEC and O-Level results against UTS School of Foundation Studies entry requirements for FIA and FIS.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2d5e'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23ff6427' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, exact admissions-desk tool for SFS staff
+   IDEA: the officer's checking slip: results go in, a verdict is stamped out per programme
+   PICTURE: the live verdict panel: outcome, requirement meters, FIA and FIS cards with each criterion ticked
+   COLOUR and TYPE: white page, UTS navy for the verdict and headings, UTS orange for actions; Poppins as on the UTS site
+   LAYOUT: white header with underline tabs; results form left, sticky verdict right; one column and a bottom result bar under 900px */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b1220);--card:light-dark(#fff,#111b2e);--field:light-dark(#fff,#0e1729);--ink:light-dark(#0e1e36,#e7edf7);--mute:light-dark(#5b6779,#9badc6);
+--line:light-dark(#e2e7ee,#24344d);--line2:light-dark(#c9d2de,#33476a);--navy:#0b2d5e;--navyInk:light-dark(#0b2d5e,#b4cbf0);--or:#ff6427;--orInk:light-dark(#c2410c,#ff9a6b);
+--ok:light-dark(#0b7046,#5fd6a0);--okb:light-dark(#e3f5ec,#0e2c22);--no:light-dark(#b42318,#ff8f80);--nob:light-dark(#fdecea,#371613);
+--rv:light-dark(#8a5300,#f3bb5a);--rvb:light-dark(#fff3dc,#30240d);--soft:light-dark(#f5f7fa,#0e1729);
+--shadow:0 1px 2px rgb(16 24 40/.05),0 8px 24px rgb(16 24 40/.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(22px,3vw,40px) max(5vw,16px) clamp(40px,5vw,72px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+.top{background:var(--bg);border-bottom:1px solid var(--line);padding:clamp(24px,3.5vw,44px) max(5vw,16px) 0}
+.top h1{font-size:clamp(30px,4vw,44px);font-weight:700;color:var(--navyInk)}
+.top .kick{margin:0 0 8px;color:var(--orInk);font-weight:600;font-size:15px}
+.top .sub{max-width:64ch;color:var(--mute);margin:10px 0 18px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 28px}
+.tabs a{color:var(--mute);text-decoration:none;padding:12px 2px;font-weight:500;min-height:44px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--navyInk);border-bottom-color:var(--or);font-weight:600}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px);box-shadow:var(--shadow)}
+.blk+.blk{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sec h2{font-size:17px;font-weight:600}
+.sec span{font-size:14px;color:var(--mute)}
+label{display:block;font-size:14px;font-weight:500;color:var(--mute)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;width:100%;min-height:44px;transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:var(--mute)}
+select{padding-right:6px;cursor:pointer}
+select.empty{color:var(--mute)}
+label input{margin-top:4px}
+textarea{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:15px;font-weight:500}
+.seg label:hover span{border-color:var(--mute)}
+.seg input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.rhead,.row{display:grid;grid-template-columns:minmax(0,1fr) 150px 100px 44px;gap:8px;align-items:center}
+.rhead{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:500}
+.row{margin-bottom:8px}
+.tag{font-size:13px;line-height:1.3;color:var(--mute)}
+.tag b{font-weight:600}.tag .c{color:var(--ok)}.tag .p{color:var(--rv)}.tag .f{color:var(--no)}
+.tag i{font-style:normal;display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin:2px 4px 0 0;color:var(--ink);font-size:12px}
+.tag i.dup{background:var(--rvb);border-color:transparent;color:var(--rv)}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--or);background:var(--or);color:#1b0a00;cursor:pointer;transition:filter .15s,background .15s}
+button:hover{filter:brightness(.95)}
+button.ghost{background:var(--card);color:var(--ink);border-color:var(--line2)}
+button.ghost:hover{background:var(--soft);filter:none}
+button.x{padding:0;width:44px;background:transparent;border-color:transparent;color:var(--mute);font-size:22px;font-weight:400}
+button.x:hover{background:var(--nob);color:var(--no)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.warn{font-size:14px;color:var(--rv);background:var(--rvb);border-radius:10px;padding:8px 12px;margin:10px 0 0}
+.verdict{position:sticky;top:16px}
+.head{border-radius:16px;padding:22px 24px;background:var(--navy);color:#fff;box-shadow:var(--shadow)}
+.head .who{font-size:14px;color:#c6d4ea;margin:0 0 6px;overflow-wrap:anywhere}
+.head h2{font-size:clamp(26px,3vw,34px)}
+.head .info{margin:10px 0 0;color:#c6d4ea;font-size:14px}
+.head .acts button{background:transparent;color:#fff;border-color:#5d7aa6}
+.head .acts button:hover{background:rgb(255 255 255/.08)}
+.meters{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;margin-top:16px}
+.meter{background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.12);border-radius:12px;padding:10px 12px}
+.meter span{display:block;font-size:12px;color:#c6d4ea;line-height:1.3}
+.meter b{display:block;font-size:18px;margin-top:2px;white-space:nowrap}
+.meter.ok b{color:#86e7b8}.meter.no b{color:#ffb0a5}
+.meter small{font-size:11px;font-weight:600;color:#ffb08f;margin-left:4px}
+.cards{display:grid;gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.card header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.card h3{font-size:18px;font-weight:600}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+.yes .pill,.pill.yes{background:var(--okb);color:var(--ok)}.no .pill,.pill.no{background:var(--nob);color:var(--no)}
+.review .pill,.pill.review{background:var(--rvb);color:var(--rv)}.empty .pill,.pill.empty{background:var(--soft);color:var(--mute)}
+.card ul{list-style:none;padding:0;margin:12px 0 0}
+.card li{position:relative;padding:6px 0 6px 28px;font-size:15px;border-top:1px solid var(--line)}
+.card li::before{position:absolute;left:2px;top:6px;font-weight:700}
+.card li.ok::before{content:"\2713";color:var(--ok)}.card li.bad::before{content:"\2715";color:var(--no)}.card li.rv::before{content:"\2022";color:var(--rv)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:30px;line-height:1.1;color:var(--navyInk)}.stat span{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chips .sp{flex:1}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--soft)}
+th{font-size:13px;color:var(--mute);font-weight:600;background:var(--soft)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.drop{position:relative}
+.drop.on textarea{border-color:var(--or);border-style:dashed;background:var(--rvb)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;align-items:start}
+.rules h2{font-size:21px;margin-bottom:12px;color:var(--navyInk)}.rules h3{font-size:16px;margin:18px 0 6px}
+.rules ol{padding-left:20px;margin:0}.rules li{margin-bottom:6px}
+.scale{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.scale td,.scale th{padding:6px 10px;font-size:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-weight:400;margin-top:8px;font-size:15px;cursor:pointer}
+.chk input{width:20px;min-height:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--navy)}
+.chk small{color:var(--mute);font-size:13px}
+.grp{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 2px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;display:flex;gap:10px;align-items:center;background:#0e1e36;color:#fff;border-radius:12px;padding:8px 8px 8px 16px;box-shadow:0 10px 30px rgb(0 0 0/.25);font-size:15px;max-width:calc(100vw - 32px)}
+.toast button{min-height:36px;padding:6px 14px;background:transparent;color:#ffb08f;border-color:transparent}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgb(16 24 40/.08)}
+.mbar .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--mute)}
+.mbar .dot.yes{background:var(--ok)}.mbar .dot.no{background:var(--no)}.mbar .dot.review{background:var(--rv)}
+.mbar b{flex:1;font-size:15px}
+.mbar button{min-height:40px;padding:6px 14px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(min-width:901px){.mbar{display:none!important}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.verdict{position:static}body.hasbar{padding-bottom:72px}body.hasbar .toast{bottom:84px}}
+@media(max-width:520px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.rhead{display:none}
+.row{grid-template-columns:minmax(150px,1fr) minmax(0,1fr) 44px;row-gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.row .sub{grid-column:1/3;grid-row:1}.row .x{grid-column:3;grid-row:1}.row .gr{grid-column:1;grid-row:2}.row .tag{grid-column:2/4;grid-row:2}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.head h2{animation:pop .35s ease}@keyframes pop{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="kick">UTS School of Foundation Studies</p>
+  <h1>Foundation entry checker</h1>
+  <p class="sub">Check SPM, SPVM, UEC and O-Level results against the entry requirements for Foundation in Arts (FIA) and Foundation in Science (FIS).</p>
+  <nav class="tabs" aria-label="Sections"><a href="#single">Single student</a><a href="#batch">Batch check</a><a href="#rules">Rules and settings</a></nav>
+</div></header>
+
+<main>
+<section id="v-single" class="band"><div class="wrap grid">
+  <form id="f" class="panel" autocomplete="off">
+    <div class="blk">
+      <div class="sec"><h2>Student</h2></div>
+      <div class="two">
+        <label>Name<input id="nm" placeholder="Full name as on certificate"></label>
+        <label>Student or application ID<input id="sid"></label>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="sec"><h2>Qualification</h2></div>
+      <div class="seg" id="qseg" role="radiogroup" aria-label="Qualification">
+        <label><input type="radio" name="q" value="SPM"><span>SPM / SPVM</span></label>
+        <label><input type="radio" name="q" value="UEC"><span>UEC</span></label>
+        <label><input type="radio" name="q" value="OL"><span>O-Level</span></label>
+        <label><input type="radio" name="q" value="OTHER"><span>Other</span></label>
+      </div>
+      <div id="otherBox" hidden><label style="margin-top:16px">Qualification name<input id="oname" placeholder="For example STPM, IGCSE, A-Level, diploma"></label>
+        <p class="note">Other qualifications are accepted only when recognised as equivalent, so the checker flags them for review rather than deciding.</p></div>
+    </div>
+    <div class="blk" id="subjBox">
+      <div class="sec"><h2>Results</h2><span id="cnt"></span></div>
+      <div class="rhead"><span>Subject</span><span>Grade</span><span>Status</span><span></span></div>
+      <div id="rows"></div>
+      <datalist id="dl"></datalist>
+      <div class="acts"><button type="button" id="add">Add subject</button><button type="button" id="clear" class="ghost">Clear form</button></div>
+      <p id="spmNote" class="note">SPM subjects use the official KPM / Lembaga Peperiksaan names and codes.</p>
+      <p id="sampleNote" class="note">Sample results are loaded. Press Clear form to start a new check.</p>
+    </div>
+  </form>
+  <aside id="verdict" class="verdict" aria-live="polite"></aside>
+</div></section>
+
+<section id="v-batch" class="band" hidden><div class="wrap">
+  <div class="panel">
+    <div class="sec"><h2 style="font-size:22px;color:var(--navyInk)">Check a whole intake</h2><span id="bcount"></span></div>
+    <p class="note" style="margin-top:0">Paste rows from Google Sheets or Excel, or drop a CSV file on the box. One student per row: <b>Name, ID, Qualification</b>, then <b>Subject, Grade</b> pairs across the row. SPM subjects can be the KPM code (1449), the Malay name (Matematik) or the English name (Mathematics).</p>
+    <div class="drop" id="drop"><textarea id="bin" rows="9" spellcheck="false" aria-label="Student rows" style="margin-top:12px"></textarea></div>
+    <div class="acts">
+      <button type="button" id="brun">Check all</button>
+      <button type="button" id="bload" class="ghost">Load CSV file</button><input type="file" id="bfile" accept=".csv,.tsv,.txt" hidden>
+      <button type="button" id="btpl" class="ghost">Copy blank template</button>
+      <button type="button" id="bclr" class="ghost">Clear</button>
+    </div>
+    <p class="note" id="bnote">The rows above are sample students for illustration.</p>
+    <textarea id="copyBox" rows="4" hidden aria-label="Text to copy" style="margin-top:10px"></textarea>
+  </div>
+  <div id="bout"></div>
+</div></section>
+
+<section id="v-rules" class="band" hidden><div class="wrap rules">
+  <div class="panel">
+    <h2>Foundation in Arts (FIA)</h2>
+    <ol>
+      <li>Pass <b>SPM / SPVM</b> or equivalent with at least a credit in <b>five</b> subjects; or</li>
+      <li>Pass <b>UEC</b> with at least a Grade B in <b>three</b> subjects and a Grade C in English; or</li>
+      <li>Pass <b>O-Level</b> with at least a Grade C in <b>five</b> subjects; or</li>
+      <li>Other qualifications recognised as equivalent.</li>
+    </ol>
+    <h2 style="margin-top:26px">Foundation in Science (FIS)</h2>
+    <ol>
+      <li>Pass <b>SPM / SPVM</b> or equivalent with at least a credit in <b>five</b> subjects, including Mathematics and <b>two</b> Science subjects; or</li>
+      <li>Pass <b>UEC</b> with at least a Grade B in <b>three</b> subjects, including Mathematics and <b>two</b> Science subjects, and a Grade C in English; or</li>
+      <li>Pass <b>O-Level</b> with at least a Grade C in <b>five</b> subjects, including Mathematics and <b>two</b> Science subjects; or</li>
+      <li>Other qualifications recognised as equivalent.</li>
+    </ol>
+    <h3>What “Pass SPM” means</h3>
+    <p class="note" style="margin:0">KPM issues the SPM certificate only to candidates who pass Bahasa Melayu and Sejarah. The checker treats a pass (Grade E or better) in both as part of “Pass SPM”. You can switch this off in the settings.</p>
+  </div>
+  <div class="panel">
+    <h2>Grade scales used</h2>
+    <h3>SPM / SPVM (Lembaga Peperiksaan, KPM)</h3>
+    <div class="scroll scale"><table><thead><tr><th>Grade</th><th>Marks</th><th class="n">Points</th><th>LP descriptor</th><th>Counts as</th></tr></thead><tbody id="spmScale"></tbody></table></div>
+    <h3>UEC</h3>
+    <p class="note" style="margin:0">A1–A2 distinction · B3–B6 credit (Grade B) · C7–C8 pass (Grade C) · F9 fail</p>
+    <h3>O-Level</h3>
+    <p class="note" style="margin:0">A*, A, B, C count as Grade C or better · D, E pass only · U ungraded</p>
+  </div>
+  <div class="panel">
+    <h2>SPM subject matching (KPM)</h2>
+    <p class="note" style="margin-top:0">Grouped as in the KPM KSSM upper-secondary elective packages (SPI Bil. 6/2019). Tick the subjects that count as a Science subject for FIS. Settings are kept in this browser.</p>
+    <div class="grp">Mathematics</div>
+    <label class="chk"><input type="checkbox" checked disabled><span>1449 Matematik <small>always counts</small></span></label>
+    <label class="chk"><input type="checkbox" id="sAdd"><span>3472 Matematik Tambahan <small>also accept as Mathematics</small></span></label>
+    <div id="sciBox"></div>
+    <div class="grp">Pass SPM</div>
+    <label class="chk"><input type="checkbox" id="sPass"><span>Require a pass in Bahasa Melayu (1103) and Sejarah (1249)</span></label>
+    <h2 style="margin-top:28px">UEC and O-Level matching</h2>
+    <p class="note" style="margin-top:0">One subject name per line. Matching ignores capitals and punctuation.</p>
+    <div class="two" style="margin-top:10px">
+      <label>UEC Mathematics<textarea id="uM" rows="4"></textarea></label>
+      <label>UEC Science<textarea id="uS" rows="4"></textarea></label>
+      <label>O-Level Mathematics<textarea id="oM" rows="4"></textarea></label>
+      <label>O-Level Science<textarea id="oS" rows="4"></textarea></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="sEng"><span>UEC: let English count towards the three Grade B subjects <small>(off: English is checked separately)</small></span></label>
+    <div class="acts"><button type="button" id="sReset" class="ghost">Reset to defaults</button></div>
+  </div>
+</div></section>
+</main>
+
+<div class="mbar" id="mbar" hidden><span class="dot" id="mdot"></span><b id="mtext"></b><button type="button" class="ghost" id="mgo">Details</button></div>
+<div class="toast" id="toast" role="status" hidden><span id="ttext"></span><button type="button" id="tbtn" hidden>Undo</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+
+/* SPM grade scale (LP / KPM) */
+const SPM_G=[['A+','90–100',0,'Cemerlang Tertinggi'],['A','80–89',1,'Cemerlang Tinggi'],['A-','70–79',2,'Cemerlang'],['B+','65–69',3,'Kepujian Tertinggi'],['B','60–64',4,'Kepujian Tinggi'],['C+','55–59',5,'Kepujian Atas'],['C','50–54',6,'Kepujian'],['D','45–49',7,'Lulus Atas'],['E','40–44',8,'Lulus'],['G','0–39',9,'Gagal'],['TH','Absent',null,'Tidak Hadir']];
+
+/* KPM / Lembaga Peperiksaan SPM subjects: [code, Malay name, English name] */
+const KPM=[
+ ['Teras dan wajib',[['1103','Bahasa Melayu','Malay Language'],['1119','Bahasa Inggeris','English'],['1249','Sejarah','History'],['1449','Matematik','Mathematics'],['1511','Sains','Science'],['1223','Pendidikan Islam','Islamic Education'],['1225','Pendidikan Moral','Moral Education']]],
+ ['Elektif STEM: Sains Tulen dan Matematik Tambahan',[['3472','Matematik Tambahan','Additional Mathematics'],['4531','Fizik','Physics'],['4541','Kimia','Chemistry'],['4551','Biologi','Biology']]],
+ ['Elektif STEM: Sains Gunaan dan Teknologi',[['4561','Sains Tambahan','Additional Science'],['3770','Sains Komputer','Computer Science'],['3729','Pertanian','Agriculture'],['3769','Sains Rumah Tangga','Home Science'],['4572','Sains Sukan','Sports Science'],['3768','Asas Kelestarian','Basics of Sustainability'],['3763','Reka Cipta','Design and Innovation'],['3771','Grafik Komunikasi Teknikal','Technical Communication Graphics']]],
+ ['Elektif teknikal',[['3759','Lukisan Kejuruteraan','Engineering Drawing'],['3760','Pengajian Kejuruteraan Mekanikal','Mechanical Engineering Studies'],['3761','Pengajian Kejuruteraan Awam','Civil Engineering Studies'],['3762','Pengajian Kejuruteraan Elektrik dan Elektronik','Electrical and Electronic Engineering Studies']]],
+ ['Elektif Kemanusiaan, Sastera Ikhtisas dan Kesenian',[['3756','Prinsip Perakaunan','Principles of Accounting'],['3767','Ekonomi','Economics'],['3766','Perniagaan','Business'],['3754','Pengajian Keusahawanan','Entrepreneurship Studies'],['2280','Geografi','Geography'],['2611','Pendidikan Seni Visual','Visual Arts Education'],['2621','Pendidikan Muzik','Music Education']]],
+ ['Elektif Bahasa dan Kesusasteraan',[['2205','Kesusasteraan Inggeris','Literature in English'],['2215','Kesusasteraan Melayu Komunikatif','Communicative Malay Literature'],['6351','Bahasa Cina','Chinese Language'],['6407','Bahasa Cina Komunikasi','Communicative Chinese'],['9216','Kesusasteraan Cina','Chinese Literature'],['6354','Bahasa Tamil','Tamil Language'],['9217','Kesusasteraan Tamil','Tamil Literature'],['6356','Bahasa Iban','Iban Language'],['6357','Bahasa Kadazandusun','Kadazandusun Language'],['6358','Bahasa Semai','Semai Language'],['2361','Bahasa Arab','Arabic Language'],['6401','Bahasa Jepun','Japanese Language'],['6405','Bahasa Jerman','German Language'],['6406','Bahasa Korea','Korean Language'],['9303','Bahasa Perancis','French Language'],['9378','Bahasa Punjabi','Punjabi Language']]],
+ ['Elektif Pengajian Islam dan agama',[['5226','Tasawwur Islam','Islamic Worldview'],['5227','Pendidikan Al-Quran dan Al-Sunnah','Quran and Sunnah Education'],['5228','Pendidikan Syariah Islamiah','Islamic Syariah Education'],['5301','Hifz Al-Quran','Hifz Al-Quran'],['5302','Maharat Al-Quran','Maharat Al-Quran'],['5303','Turath Al-Quran dan Al-Sunnah','Turath Al-Quran and Al-Sunnah'],['5304','Turath Dirasat Islamiah','Turath Dirasat Islamiah'],['5305','Turath Bahasa Arab','Turath Arabic Language'],['5401','Usul Al-Din','Usul Al-Din'],['5402','Al-Syariah','Al-Syariah'],['5403',"Al-Lughah Al-'Arabiah Al-Mu'asirah",'Modern Arabic Language'],['5404',"Manahij Al-'Ulum Al-Islamiah",'Manahij Al-Ulum Al-Islamiah'],['5405','Al-Adab Wa Al-Balaghah','Al-Adab Wa Al-Balaghah'],['9221','Bible Knowledge','Bible Knowledge']]],
+ ['Elektif vokasional (MPV)',[['7101','Pembinaan Domestik','Domestic Construction'],['7102','Membuat Perabot','Furniture Making'],['7103','Kerja Paip Domestik','Domestic Plumbing'],['7104','Pendawaian Domestik','Domestic Wiring'],['7105','Kimpalan Arka dan Gas','Arc and Gas Welding'],['7106','Menservis Automobil','Automobile Servicing'],['7107','Menservis Motosikal','Motorcycle Servicing'],['7108','Menservis Peralatan Penyejukan dan Penyamanan Udara','Air-Conditioning Servicing'],['7109','Menservis Peralatan Elektrik Domestik','Domestic Electrical Appliance Servicing'],['7201','Rekaan dan Jahitan Pakaian','Fashion Design and Tailoring'],['7202','Katering dan Penyajian','Catering and Serving'],['7203','Pemprosesan Makanan','Food Processing'],['7204','Penjagaan Muka dan Penggayaan Rambut','Facial Care and Hairstyling'],['7205','Asuhan dan Pendidikan Awal Kanak-Kanak','Early Childhood Care and Education'],['7206','Gerontologi Asas dan Perkhidmatan Geriatrik','Basic Gerontology and Geriatric Services'],['7301','Landskap dan Nurseri','Landscape and Nursery'],['7302','Akuakultur dan Haiwan Rekreasi','Aquaculture and Recreational Animals'],['7303','Tanaman Makanan','Food Crops'],['7401','Produksi Reka Tanda','Signage Production'],['7402','Hiasan Dalaman','Interior Decoration'],['7403','Produksi Multimedia','Multimedia Production'],['7404','Reka Bentuk Grafik Digital','Digital Graphic Design']]]
+];
+const BY={},AL={};
+for(const[gname,list]of KPM)for(const[c,ms,en]of list){BY[c]={c,ms,en,g:gname};AL[c]=c;AL[norm(ms)]=c;AL[norm(en)]=c}
+Object.assign(AL,{'bahasa malaysia':'1103','bm':'1103','malay':'1103','english language':'1119','bi':'1119','maths':'1449','math':'1449','modern mathematics':'1449','add maths':'3472','add math':'3472','addmath':'3472','moral':'1225','islam':'1223','accounting':'3756','prinsip akaun':'3756','english literature':'2205','literature':'2205','kesusasteraan melayu':'2215','reka cipta':'3763','visual arts':'2611','pendidikan seni':'2611','gkt':'3771','geography':'2280','ict':'3770'});
+const spmCode=s=>AL[norm(s)]||null;
+const SCI_GROUPS=[['Sains teras',['1511']],['Sains Tulen',['4531','4541','4551']],['Sains Gunaan dan Teknologi',['4561','3770','3729','3769','4572','3768','3763','3771']],['Teknikal',['3759','3760','3761','3762']]];
+
+const Q={
+  SPM:{label:'SPM / SPVM',grades:SPM_G.map(x=>x[0]),cmax:6,tpl:['1103','1119','1249','1449','1511','',''],
+    opt:(sel)=>`<option value="">Select subject</option>`+KPM.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(([c,ms])=>`<option value="${c}"${c===sel?' selected':''}>${esc(ms)}</option>`).join('')}</optgroup>`).join('')},
+  UEC:{label:'UEC',grades:['A1','A2','B3','B4','B5','B6','C7','C8','F9'],cmax:5,
+    subjects:['Chinese','Malay','English','Mathematics','Advanced Mathematics I','Advanced Mathematics II','Physics','Chemistry','Biology','Accounting','Commerce','Economics','Bookkeeping and Accounts','History','Geography','Art','Computer and Information Technology'],
+    tpl:['Chinese','Malay','English','Mathematics','Physics','Chemistry','Biology','']},
+  OL:{label:'O-Level',grades:['A*','A','B','C','D','E','U'],cmax:3,
+    subjects:['English Language','Mathematics','Additional Mathematics','Physics','Chemistry','Biology','Combined Science','Accounting','Economics','Business Studies','Computer Science','Geography','History','Malay'],
+    tpl:['English Language','Mathematics','Physics','Chemistry','Biology','','']},
+  OTHER:{label:'Other qualification',grades:[],tpl:[]}
+};
+const ENG=new Set(['english','bahasa inggeris','english language','bi']);
+const DEF={sci:['1511','4531','4541','4551','4561'],add:false,pass:true,uM:'Mathematics',uS:'Physics\nChemistry\nBiology',oM:'Mathematics\nMathematics D\nElementary Mathematics',oS:'Physics\nChemistry\nBiology\nCombined Science\nScience',eng:false};
+const KEY='sfs-entry-checker-v2';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const set=Object.assign({},DEF,store.set||{});
+let S;
+const lines=t=>new Set(String(t).split('\n').map(norm).filter(Boolean));
+function applySet(){S={sci:new Set(set.sci),add:!!set.add,pass:!!set.pass,uM:lines(set.uM),uS:lines(set.uS),oM:lines(set.oM),oS:lines(set.oS),eng:!!set.eng}}
+applySet();
+
+function normGrade(q,g){let x=String(g||'').toUpperCase().replace(/[−–—]/g,'-').replace(/\s+/g,'');
+  if(q==='OL'&&x==='A+')x='A*';if(q==='SPM'&&(x==='ABS'||x==='ABSENT'||x==='TIDAKHADIR'))x='TH';return Q[q].grades.includes(x)?x:null}
+function cat(q,x){if(q==='SPM'){const c=x.code;return c==='1449'||(S.add&&c==='3472')?'Maths':S.sci.has(c)?'Science':c==='1119'?'English':''}
+  const M=q==='UEC'?S.uM:S.oM,Sc=q==='UEC'?S.uS:S.oS;return M.has(x.n)?'Maths':Sc.has(x.n)?'Science':ENG.has(x.n)?'English':''}
+const mCheck=(m,ok,lvl,lab)=>ok?{ok:true,t:`${lab} at ${lvl}: ${ok.name} ${ok.g}`}:{ok:false,t:m.length?`${lab} at ${lvl}: ${m[0].name} ${m[0].g} is below ${lvl}`:`${lab} at ${lvl}: not entered`,s:m.length?`Maths below ${lvl}`:'Maths not entered'};
+const sCheck=(sc,lvl)=>{const n=sc.length;return{ok:n>=2,t:`Two Science subjects at ${lvl}: has ${n}${n?` (${sc.map(x=>x.name+' '+x.g).join(', ')})`:''}`,s:`${n} Science at ${lvl} (needs 2)`}};
+
+function evaluate(q,rows){
+  if(q==='OTHER'){const r={status:'review',checks:[{ok:null,t:'Equivalence to be confirmed by Admissions before an offer',s:'Equivalence review'}]};return{fia:r,fis:r,info:'Other qualifications are accepted when recognised as equivalent.',short:'—',warn:[],pending:0}}
+  const D=Q[q],best=new Map(),warn=[];let pending=0;
+  for(const r of rows){if(!String(r.s||'').trim())continue;if(!String(r.g||'').trim()){pending++;continue}
+    let code=null,n,name=String(r.s).trim();
+    if(q==='SPM'){code=spmCode(r.s);if(code){n=code;name=BY[code].ms}else{n='x:'+norm(r.s);warn.push(`“${name}” is not in the KPM SPM subject list`)}}else n=norm(r.s);
+    const g=normGrade(q,r.g);if(!g){warn.push(`Unrecognised grade “${r.g}” for ${name}`);continue}
+    const i=D.grades.indexOf(g),o=best.get(n);if(!o||i<o.i)best.set(n,{n,code,name,g,i})}
+  const L=[...best.values()];
+  if(!L.length){const e={status:'empty',checks:[{ok:null,t:'Enter subjects and grades to see the result'}]};return{fia:e,fis:e,info:'',short:'—',warn,pending}}
+  const isM=x=>cat(q,x)==='Maths',isS=x=>cat(q,x)==='Science',isE=x=>ENG.has(x.n)||x.code==='1119';
+  const m=L.filter(isM).sort((a,b)=>a.i-b.i);let fia,fis,info,short,meters=[];
+  if(q==='UEC'){
+    const pool=L.filter(x=>x.i<=5&&(S.eng||!isE(x))),eng=L.find(isE),eOk=!!eng&&eng.i<=7;
+    const cB={ok:pool.length>=3,t:`Grade B or better in three subjects${S.eng?'':' (English counted separately)'}: has ${pool.length}`,s:`Only ${pool.length} at Grade B (needs 3)`};
+    const cE={ok:eOk,t:eng?`English at Grade C or better: ${eng.g}${eOk?'':' is below C'}`:'English at Grade C or better: not entered',s:eng?'English below C':'English not entered'};
+    const mB=m.find(x=>x.i<=5),sB=L.filter(x=>isS(x)&&x.i<=5);fia=[cB,cE];fis=[cB,mCheck(m,mB,'Grade B','Mathematics'),sCheck(sB,'Grade B'),cE];
+    meters=[{l:'Grade B or better',v:`${pool.length} of 3`,ok:pool.length>=3},{l:'English (C or better)',v:eng?eng.g:'—',ok:eOk},{l:'Mathematics',v:mB?mB.g:'—',ok:!!mB,f:1},{l:'Science subjects',v:`${sB.length} of 2`,ok:sB.length>=2,f:1}];
+    info=`${pool.length} subject(s) at Grade B or better from ${L.length} entered.`;short=`${pool.length} at B`;
+  }else{
+    const lvl=q==='SPM'?'credit':'Grade C',cr=L.filter(x=>x.i<=D.cmax);
+    const c5={ok:cr.length>=5,t:`At least five subjects at ${lvl}${q==='SPM'?' (C or better)':' or better'}: has ${cr.length}`,s:`Only ${cr.length} at ${lvl} (needs 5)`};
+    const mc=mCheck(m,m.find(x=>x.i<=D.cmax),lvl,q==='SPM'?(S.add?'Matematik or Matematik Tambahan':'Matematik'):'Mathematics');
+    const mC=m.find(x=>x.i<=D.cmax),sC=cr.filter(isS);fia=[c5];fis=[c5,mc,sCheck(sC,lvl)];
+    meters=[{l:q==='SPM'?'Credits':'Grade C or better',v:`${cr.length} of 5`,ok:cr.length>=5},{l:'Mathematics',v:mC?mC.g:'—',ok:!!mC,f:1},{l:'Science subjects',v:`${sC.length} of 2`,ok:sC.length>=2,f:1}];
+    if(q==='SPM'&&S.pass){const bm=L.find(x=>x.code==='1103'),sj=L.find(x=>x.code==='1249'),ok=!!bm&&bm.i<=8&&!!sj&&sj.i<=8;
+      const pc={ok,t:`Pass SPM (KPM): Bahasa Melayu and Sejarah at Grade E or better: BM ${bm?bm.g:'not entered'}, Sejarah ${sj?sj.g:'not entered'}`,s:(!bm||!sj)?'BM or Sejarah not entered':'BM or Sejarah not passed'};
+      fia.unshift(pc);fis.unshift(pc);meters.push({l:'BM and Sejarah',v:ok?'Passed':(!bm||!sj)?'Missing':'Not passed',ok})}
+    short=`${cr.length} at ${lvl}`;info=`${cr.length} ${q==='SPM'?'credit(s)':'subject(s) at Grade C or better'} from ${L.length} subject(s) entered.`;
+    if(q==='SPM'){const p=L.map(x=>SPM_G[x.i][2]).filter(v=>v!=null).sort((a,b)=>a-b);
+      if(p.length>=5){const a=p.slice(0,5).reduce((s,v)=>s+v,0);info+=` Best-five aggregate: ${a} points (lower is better).`;short+=` · agg ${a}`}}
+  }
+  const st=c=>c.every(x=>x.ok)?'yes':'no';
+  return{fia:{status:st(fia),checks:fia},fis:{status:st(fis),checks:fis},info,short,warn,pending,meters,count:L.length};
+}
+const LBL={yes:'Eligible',no:'Not eligible',review:'Review',empty:'Waiting'};
+function outcome(ev){const a=ev.fia.status,b=ev.fis.status;
+  if(a==='empty')return{t:'Waiting for results',s:'—',k:'empty'};
+  if(a==='review')return{t:'Refer for equivalence review',s:'Review',k:'review'};
+  if(b==='yes')return{t:'Eligible for FIS and FIA',s:'FIS and FIA',k:'yes'};
+  if(a==='yes')return{t:'Eligible for FIA only',s:'FIA only',k:'yes'};
+  return{t:'Not eligible for FIA or FIS',s:'Not eligible',k:'no'}}
+
+/* ---------- single student ---------- */
+const st=Object.assign({q:'SPM',nm:'',sid:'',oname:'',rows:{},sample:true},store.single||{});
+for(const k of ['SPM','UEC','OL'])if(!st.rows[k])st.rows[k]=Q[k].tpl.map(s=>({s,g:''}));
+if(!store.single){st.nm='Sample student';st.sid='SFS-0000';
+  st.rows.SPM=[['1103','B+'],['1119','A-'],['1249','C'],['1449','A'],['3472','C+'],['4531','B'],['4541','D'],['4551','E'],['1225','A-']].map(([s,g])=>({s,g}))}
+const keep=()=>{store.single=st;save()};
+
+const keyOf=(q,r)=>q==='SPM'?(spmCode(r.s)||norm(r.s)):norm(r.s);
+function tag(r,ri){const q=st.q,rows=st.rows[q],k0=keyOf(q,r),dup=k0&&rows.some((o,j)=>j!==ri&&keyOf(q,o)===k0),dh=dup?'<i class="dup">Duplicate</i>':'',g=normGrade(q,r.g);if(!g)return dh;const i=Q[q].grades.indexOf(g);
+  let lv;if(q==='SPM')lv=g==='TH'?['f','Absent']:i<=6?['c','Credit']:i<=8?['p','Pass only']:['f','Fail'];
+  else if(q==='UEC')lv=i<=5?['c','Grade B+']:i<=7?['p','Grade C']:['f','Fail'];
+  else lv=i<=3?['c','C or better']:i<=5?['p','Pass only']:['f','Ungraded'];
+  const k=cat(q,{n:norm(r.s),code:q==='SPM'?spmCode(r.s):null});
+  return `<b class="${lv[0]}">${lv[1]}</b><br>${k?`<i>${k}</i>`:''}${dh}`}
+function renderRows(){const q=st.q;
+  if(q!=='SPM')$('#dl').innerHTML=(Q[q].subjects||[]).map(s=>`<option value="${esc(s)}">`).join('');
+  $('#spmNote').hidden=q!=='SPM';
+  $('#rows').innerHTML=st.rows[q].map((r,i)=>`<div class="row" data-i="${i}">${q==='SPM'?`<select class="sub${spmCode(r.s)?'':' empty'}" aria-label="Subject ${i+1}">${Q.SPM.opt(spmCode(r.s)||r.s)}</select>`:`<input class="sub" list="dl" value="${esc(r.s)}" placeholder="Subject" aria-label="Subject ${i+1}">`}<select class="gr${r.g?'':' empty'}" aria-label="Grade ${i+1}"><option value="">Grade</option>${Q[q].grades.map((g,j)=>`<option value="${g}"${g===r.g?' selected':''}>${q==='SPM'?(g==='TH'?'TH (Absent)':`${g} (${SPM_G[j][1]})`):g}</option>`).join('')}</select><span class="tag">${tag(r,i)}</span><button type="button" class="x" aria-label="Remove subject ${i+1}">&times;</button></div>`).join('')}
+function renderVerdict(){const rows=st.q==='OTHER'?[]:st.rows[st.q],ev=evaluate(st.q,rows),o=outcome(ev);
+  const card=(t,c,r)=>`<article class="card ${r.status}"><header><h3>${t} <span style="color:var(--mute);font-weight:500">(${c})</span></h3><span class="pill">${LBL[r.status]}</span></header><ul>${r.checks.map(x=>`<li class="${x.ok===true?'ok':x.ok===false?'bad':'rv'}">${esc(x.t)}</li>`).join('')}</ul></article>`;
+  const qn=st.q==='OTHER'?(st.oname||'Other qualification'):Q[st.q].label;
+  $('#verdict').innerHTML=`<div class="head"><p class="who">${esc(st.nm||'Unnamed student')}${st.sid?' · '+esc(st.sid):''} · ${esc(qn)}</p><h2>${o.t}</h2>${ev.info?`<p class="info">${esc(ev.info)}</p>`:''}${ev.meters&&ev.meters.length?`<div class="meters" style="--n:${ev.meters.length}">${ev.meters.map(x=>`<div class="meter ${x.ok?'ok':'no'}"><span>${esc(x.l)}${x.f?'<small>FIS</small>':''}</span><b>${x.ok?'&#10003; ':''}${esc(x.v)}</b></div>`).join('')}</div>`:''}<div class="acts"><button type="button" id="copySum">Copy summary</button></div></div>
+  ${ev.pending?`<p class="warn">${ev.pending} subject(s) have no grade yet and are not counted.</p>`:''}${ev.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
+  <div class="cards">${card('Foundation in Arts','FIA',ev.fia)}${card('Foundation in Science','FIS',ev.fis)}</div>`;
+  $('#mtext').textContent=o.t;$('#mdot').className='dot '+o.k;
+  $('#cnt').textContent=st.q==='OTHER'?'':`${ev.count||0} subject(s) with grades`;
+  $('#copySum').onclick=e=>{const nm=r=>st.q==='SPM'&&spmCode(r.s)?BY[spmCode(r.s)].ms:r.s;
+    const ls=[`${st.nm||'Unnamed student'}${st.sid?' ('+st.sid+')':''} · ${qn}`,`Outcome: ${o.t}`];
+    if(st.q!=='OTHER')ls.push('Results: '+rows.filter(r=>r.s&&r.g).map(r=>`${nm(r)} ${r.g}`).join(', '));
+    for(const[k,r]of[['FIA',ev.fia],['FIS',ev.fis]])ls.push(`${k}: ${LBL[r.status]}`+r.checks.filter(c=>c.ok===false).map(c=>`\n  - ${c.t}`).join(''));
+    copy(ls.join('\n'),e.target,$('#verdict'))}}
+function syncForm(){$('#nm').value=st.nm;$('#sid').value=st.sid;$('#oname').value=st.oname;
+  document.querySelector(`#qseg input[value="${st.q}"]`).checked=true;
+  $('#otherBox').hidden=st.q!=='OTHER';$('#subjBox').hidden=st.q==='OTHER';$('#sampleNote').hidden=!st.sample;renderRows();renderVerdict()}
+const touched=()=>{if(st.sample){st.sample=false;$('#sampleNote').hidden=true}keep()};
+$('#nm').oninput=e=>{st.nm=e.target.value;touched();renderVerdict()};
+$('#sid').oninput=e=>{st.sid=e.target.value;touched();renderVerdict()};
+$('#oname').oninput=e=>{st.oname=e.target.value;touched();renderVerdict()};
+$('#qseg').onchange=e=>{st.q=e.target.value;keep();syncForm()};
+const onRow=e=>{const row=e.target.closest('.row');if(!row)return;const r=st.rows[st.q][+row.dataset.i];
+  if(e.target.classList.contains('sub'))r.s=e.target.value;else if(e.target.classList.contains('gr'))r.g=e.target.value;else return;
+  e.target.classList.toggle('empty',!e.target.value);refreshTags();touched();renderVerdict()};
+const refreshTags=()=>document.querySelectorAll('#rows .row').forEach(rw=>{const i=+rw.dataset.i;rw.querySelector('.tag').innerHTML=tag(st.rows[st.q][i],i)});
+$('#rows').addEventListener('input',onRow);$('#rows').addEventListener('change',onRow);
+$('#rows').addEventListener('click',e=>{if(!e.target.classList.contains('x'))return;const i=+e.target.closest('.row').dataset.i;
+  st.rows[st.q].splice(i,1);touched();renderRows();renderVerdict()});
+$('#add').onclick=()=>{st.rows[st.q].push({s:'',g:''});touched();renderRows();renderVerdict();const ins=document.querySelectorAll('#rows .sub');ins[ins.length-1]?.focus()};
+$('#clear').onclick=()=>{const snap=JSON.stringify(st);toast('Form cleared','Undo',()=>{Object.assign(st,JSON.parse(snap));keep();syncForm()});st.nm='';st.sid='';st.oname='';for(const k of ['SPM','UEC','OL'])st.rows[k]=Q[k].tpl.map(s=>({s,g:''}));st.sample=false;keep();syncForm();$('#nm').focus()};
+
+/* ---------- toast ---------- */
+let tT;function toast(msg,act,fn){const t=$('#toast'),b=$('#tbtn');$('#ttext').textContent=msg;b.hidden=!act;if(act){b.textContent=act;b.onclick=()=>{fn();t.hidden=true}}t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,act?8000:2200)}
+/* ---------- copy helper ---------- */
+function copy(text,btn,host){const done=()=>toast('Copied to clipboard');
+  const fb=()=>{let b=host?host.querySelector('textarea.cp'):$('#copyBox');
+    if(!b){b=document.createElement('textarea');b.className='cp';b.rows=6;b.setAttribute('aria-label','Text to copy');b.style.marginTop='12px';host.appendChild(b)}
+    b.hidden=false;b.value=text;b.focus();b.select()};
+  try{navigator.clipboard.writeText(text).then(done,fb)}catch(e){fb()}}
+
+/* ---------- batch ---------- */
+const SAMPLE=`Name,ID,Qualification,Subject 1,Grade 1,Subject 2,Grade 2,Subject 3,Grade 3,Subject 4,Grade 4,Subject 5,Grade 5,Subject 6,Grade 6,Subject 7,Grade 7
+Aina Rahman,FS2601,SPM,Bahasa Melayu,A,Bahasa Inggeris,B+,Sejarah,B,Matematik,A-,Fizik,B,Kimia,C+,Biologi,C
+Daniel Jimbun,FS2602,SPM,1103,B,1119,C,1249,C+,1449,D,1225,B,3756,B+,3767,C
+Lim Wei Xuan,FS2603,UEC,Chinese,A2,Malay,B4,English,C7,Mathematics,B3,Physics,B5,Chemistry,B6
+Siti Haziqah,FS2604,SPVM,Bahasa Melayu,C,English,D,Sejarah,G,Mathematics,C,Science,C,Prinsip Perakaunan,B,Ekonomi,C
+Priya Ramasamy,FS2605,O-Level,English Language,B,Mathematics,A,Physics,C,Chemistry,B,Economics,C,Biology,D
+Ahmad Faiz,FS2606,STPM,Pengajian Am,B,Ekonomi,B-,Perniagaan,C+`;
+const TPL='Name,ID,Qualification,'+Array.from({length:10},(_,i)=>`Subject ${i+1},Grade ${i+1}`).join(',');
+function parse(text){const ls=text.replace(/\r/g,'').split('\n').filter(l=>l.trim());if(!ls.length)return[];
+  const d=ls[0].includes('\t')?'\t':',';const out=[];
+  for(const line of ls){const row=[];let f='',q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'){if(line[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+      else if(c==='"')q=true;else if(c===d){row.push(f.trim());f=''}else f+=c}
+    row.push(f.trim());out.push(row)}
+  if(/name/i.test(out[0][0]||'')&&/qual/i.test(out[0].join(' ')))out.shift();return out}
+function qualOf(s){const n=norm(s);if(/^(spm|spvm)\b/.test(n))return'SPM';if(/^uec\b/.test(n))return'UEC';if(/^(o level|gce o|olevel)/.test(n))return'OL';return'OTHER'}
+let bres=[],bfilter='all';
+function runBatch(){const rows=parse($('#bin').value);
+  $('#bcount').textContent=`${rows.length} student row(s)`;
+  bres=rows.map(r=>{const q=qualOf(r[2]),subs=[];for(let i=3;i<r.length;i+=2)if(r[i]||r[i+1])subs.push({s:r[i]||'',g:r[i+1]||''});
+    const ev=evaluate(q,subs),o=outcome(ev),fail=[...new Set([...ev.fia.checks,...ev.fis.checks].filter(c=>c.ok===false).map(c=>c.s))];
+    const notes=[...(q==='OTHER'?[`${r[2]||'No qualification'}: equivalence review`]:fail),...ev.warn,...(ev.pending?[`${ev.pending} subject(s) with no grade`]:[])];
+    return{name:r[0]||'',id:r[1]||'',ql:r[2]||'Not stated',ev,o,notes:notes.join('; ')}});
+  renderBatch()}
+function renderBatch(){if(!bres.length){$('#bout').innerHTML='<p class="note">No rows to check yet. Paste student rows above, then press Check all.</p>';return}
+  const c={all:bres.length,fis:bres.filter(r=>r.ev.fis.status==='yes').length,fia:bres.filter(r=>r.o.s==='FIA only').length,no:bres.filter(r=>r.o.k==='no').length,rv:bres.filter(r=>r.o.k==='review').length};
+  const show=r=>bfilter==='all'||(bfilter==='fis'&&r.ev.fis.status==='yes')||(bfilter==='fia'&&r.o.s==='FIA only')||(bfilter==='no'&&r.o.k==='no')||(bfilter==='rv'&&r.o.k==='review');
+  const F=[['all','All'],['fis','FIS and FIA'],['fia','FIA only'],['no','Not eligible'],['rv','Review']];
+  const pill=s=>`<span class="pill ${s}">${LBL[s]}</span>`;
+  $('#bout').innerHTML=`<div class="stats">${[[c.all,'Students checked'],[c.fis,'Eligible for FIS (and FIA)'],[c.fia,'Eligible for FIA only'],[c.no,'Not eligible'],[c.rv,'Need equivalence review']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+  <div class="chips">${F.map(([k,l])=>`<button type="button" class="ghost" data-f="${k}" aria-pressed="${bfilter===k}">${l}</button>`).join('')}<span class="sp"></span><button type="button" id="bcopy">Copy results for Sheets</button></div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Student</th><th>ID</th><th>Qualification</th><th>Count</th><th>FIA</th><th>FIS</th><th>Notes</th></tr></thead><tbody>${bres.filter(show).map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.id)}</td><td>${esc(r.ql)}</td><td style="white-space:nowrap">${esc(r.ev.short)}</td><td>${pill(r.ev.fia.status)}</td><td>${pill(r.ev.fis.status)}</td><td>${esc(r.notes)}</td></tr>`).join('')||'<tr><td colspan="7">No students in this group.</td></tr>'}</tbody></table></div>`;
+  $('#bout').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{bfilter=b.dataset.f;renderBatch()});
+  $('#bcopy').onclick=e=>{const t=v=>String(v).replace(/[\t\n]/g,' ');copy(['Name\tID\tQualification\tCount\tFIA\tFIS\tOutcome\tNotes',...bres.map(r=>[r.name,r.id,r.ql,r.ev.short,LBL[r.ev.fia.status],LBL[r.ev.fis.status],r.o.s,r.notes].map(t).join('\t'))].join('\n'),e.target)}}
+$('#bin').value=store.batch??SAMPLE;$('#bnote').hidden=store.batch!=null&&store.batch!==SAMPLE;
+$('#bin').oninput=()=>{store.batch=$('#bin').value;$('#bnote').hidden=true;save()};
+$('#brun').onclick=runBatch;
+$('#bclr').onclick=()=>{$('#bin').value='';store.batch='';save();$('#bnote').hidden=true;bres=[];renderBatch()};
+$('#btpl').onclick=e=>copy(TPL.replace(/,/g,'\t'),e.target);
+$('#bload').onclick=()=>$('#bfile').click();
+$('#bfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('#bin').value=rd.result;store.batch=rd.result;save();$('#bnote').hidden=true;runBatch()};rd.readAsText(f);e.target.value=''};
+
+const dz=$('#drop');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,()=>dz.classList.remove('on')));
+dz.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('#bin').value=rd.result;store.batch=rd.result;save();$('#bnote').hidden=true;runBatch();toast(`Loaded ${f.name}`)};rd.readAsText(f)});
+/* ---------- rules & settings ---------- */
+$('#spmScale').innerHTML=SPM_G.map(([g,m,p,d],i)=>`<tr><td><b>${g}</b></td><td style="white-space:nowrap">${m}${i<10?'%':''}</td><td class="n">${p??'—'}</td><td>${d}</td><td>${i<=6?'Credit':i<=8?'Pass, no credit':i===9?'Fail':'Not graded'}</td></tr>`).join('');
+$('#sciBox').innerHTML=SCI_GROUPS.map(([g,cs])=>`<div class="grp">Science: ${g}</div>`+cs.map(c=>`<label class="chk"><input type="checkbox" data-sci="${c}"><span>${c} ${esc(BY[c].ms)} <small>${esc(BY[c].en)}</small></span></label>`).join('')).join('');
+function syncSet(){document.querySelectorAll('[data-sci]').forEach(b=>b.checked=set.sci.includes(b.dataset.sci));
+  $('#sAdd').checked=set.add;$('#sPass').checked=set.pass;$('#uM').value=set.uM;$('#uS').value=set.uS;$('#oM').value=set.oM;$('#oS').value=set.oS;$('#sEng').checked=set.eng}
+const setChanged=()=>{applySet();store.set=Object.assign({},set);save();renderRows();renderVerdict();if(bres.length)runBatch()};
+$('#sciBox').onchange=e=>{const c=e.target.dataset.sci;if(!c)return;set.sci=e.target.checked?[...new Set([...set.sci,c])]:set.sci.filter(x=>x!==c);setChanged()};
+$('#sAdd').onchange=e=>{set.add=e.target.checked;setChanged()};
+$('#sPass').onchange=e=>{set.pass=e.target.checked;setChanged()};
+$('#sEng').onchange=e=>{set.eng=e.target.checked;setChanged()};
+for(const k of ['uM','uS','oM','oS'])$('#'+k).oninput=e=>{set[k]=e.target.value;setChanged()};
+$('#sReset').onclick=()=>{Object.assign(set,DEF,{sci:[...DEF.sci]});syncSet();setChanged()};
+
+/* ---------- routing ---------- */
+const views=['single','batch','rules'];
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'single';
+  for(const x of views){$('#v-'+x).hidden=x!==v;document.querySelector(`.tabs a[href="#${x}"]`).setAttribute('aria-current',x===v?'page':'false')}}
+window.addEventListener('hashchange',route);
+let vVis=true;const mbar=()=>{const on=!vVis&&!$('#v-single').hidden&&innerWidth<=900;$('#mbar').hidden=!on;document.body.classList.toggle('hasbar',on)};
+try{const io=new IntersectionObserver(es=>{vVis=es[0].isIntersecting;mbar()});io.observe($('#verdict'))}catch(e){}
+addEventListener('resize',mbar);window.addEventListener('hashchange',mbar);
+$('#mgo').onclick=()=>$('#verdict').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+$('#f').addEventListener('submit',e=>e.preventDefault());
+syncSet();syncForm();runBatch();route();
+}
+</script>
+</body>
+</html>
