@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Foundation Entry Checker</title>
 <meta name="description" content="Check SPM, SPVM, UEC and O-Level results against UTS School of Foundation Studies entry requirements for FIA and FIS.">
@@ -15,13 +16,14 @@
    PICTURE: the live verdict panel: outcome, requirement meters, FIA and FIS cards with each criterion ticked
    COLOUR and TYPE: white page, UTS navy for the verdict and headings, UTS orange for actions; Poppins as on the UTS site
    LAYOUT: white header with underline tabs; results form left, sticky verdict right; one column and a bottom result bar under 900px */
-:root{color-scheme:light dark;
---bg:light-dark(#f3f6fa,#08111f);--card:light-dark(#fff,#101d33);--field:light-dark(#fff,#0c182b);--ink:light-dark(#0e1e36,#e7edf7);--mute:light-dark(#5b6779,#9badc6);
---line:light-dark(#d9e1ec,#22344f);--line2:light-dark(#d0d9e5,#33476a);--navy:#0b2d5e;--band:light-dark(#0b2d5e,#0a1f40);--navyInk:light-dark(#0b2d5e,#b4cbf0);--or:#ff6427;--orInk:light-dark(#c2410c,#ff9a6b);
---ok:light-dark(#0b7046,#5fd6a0);--okb:light-dark(#e3f5ec,#0e2c22);--no:light-dark(#b42318,#ff8f80);--nob:light-dark(#fdecea,#371613);
---rv:light-dark(#8a5300,#f3bb5a);--rvb:light-dark(#fff3dc,#30240d);--soft:light-dark(#f5f7fa,#0e1729);
+:root{color-scheme:light;
+--bg:#f3f6fa;--card:#fff;--field:#fff;--ink:#0e1e36;--mute:#5b6779;
+--line:#d9e1ec;--line2:#d0d9e5;--navy:#0b2d5e;--band:#0b2d5e;--navyInk:#0b2d5e;--or:#ff6427;--orInk:#c2410c;
+--ok:#0b7046;--okb:#e3f5ec;--no:#b42318;--nob:#fdecea;
+--rv:#8a5300;--rvb:#fff3dc;--soft:#f5f7fa;
 --shadow:0 1px 2px rgb(16 24 40/.03)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme]{color-scheme:light}
+html{background:#f3f6fa}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
@@ -88,7 +90,20 @@ button.x:hover{background:var(--nob);color:var(--no)}
 .meter.ok b{color:#86e7b8}.meter.no b{color:#ffb0a5}
 .meter small{font-size:11px;font-weight:600;color:#ffb08f;margin-left:4px}
 .cards{display:grid;gap:14px;margin-top:14px}
-.rec{border:2px solid var(--line2)}.rec.FIS,.rec.FIA{border-color:light-dark(#9fd8bd,#1d5a40)}.rec.none{border-color:light-dark(#f2b8b1,#6a2a24)}.rec.review{border-color:light-dark(#f0cf8f,#5e4718)}
+.prog{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pp{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:600;background:rgb(255 255 255/.12);color:#fff;white-space:nowrap}
+.pp.yes{background:#dff5ea;color:#0b7046}.pp.no{background:#fde2df;color:#b42318}.pp.review{background:#fff0cf;color:#8a5300}
+.ct{width:100%;border-collapse:collapse;border:0;margin-top:8px;background:transparent}
+.ct th{background:transparent;padding:6px 8px;font-size:12px;border-bottom:1px solid var(--line)}
+.ct td{padding:10px 8px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:middle}
+.ct tr:last-child td{border-bottom:0}.ct tbody tr:hover td{background:transparent}
+.ct th.c,.ct td.c{text-align:center;width:62px}
+.ct .dt{display:block;font-size:13px;color:var(--mute);margin-top:1px}
+.mk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:14px}
+.mk.ok{background:var(--okb);color:var(--ok)}.mk.bad{background:var(--nob);color:var(--no)}.mk.na{background:var(--soft);color:var(--mute);font-weight:500}
+.empty-v{background:var(--card);border:1px dashed var(--line2);border-radius:16px;padding:20px;color:var(--mute);margin-top:14px;font-size:15px}
+.bsearch{min-width:220px;flex:1 1 220px;max-width:320px}
+.rec{border:2px solid var(--line2)}.rec.FIS,.rec.FIA{border-color:#9fd8bd}.rec.none{border-color:#f2b8b1}.rec.review{border-color:#f0cf8f}
 .rec .lead{font-size:20px;font-weight:600;line-height:1.25;margin:10px 0 4px;color:var(--navyInk)}
 .rec p{margin:4px 0 0;font-size:15px}
 .rec .gl{font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 4px}
@@ -108,7 +123,7 @@ button.x:hover{background:var(--nob);color:var(--no)}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
 .stat b{display:block;font-size:30px;line-height:1.1;color:var(--navyInk)}.stat span{font-size:14px;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.chips .sp{flex:1}
+.chips .sp{flex:1 1 0}
 .chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
 table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
@@ -143,6 +158,9 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .row{grid-template-columns:minmax(150px,1fr) minmax(0,1fr) 44px;row-gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
 .row .sub{grid-column:1/3;grid-row:1}.row .x{grid-column:3;grid-row:1}.row .gr{grid-column:1;grid-row:2}.row .tag{grid-column:2/4;grid-row:2}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media print{.top .tabs,.top .sub,form .acts,#spmNote,#sampleNote,.head .acts,.mbar,.toast,button.x,#v-batch,#v-rules{display:none!important}
+body,html{background:#fff}.grid{grid-template-columns:1fr 1fr;gap:16px}.verdict{position:static}.top{padding:12px 0;background:#fff;color:#0e1e36}.top h1{color:#0b2d5e;font-size:24px}.top .kick{color:#c2410c}
+.head{-webkit-print-color-adjust:exact;print-color-adjust:exact}.panel,.card{box-shadow:none;break-inside:avoid}select{appearance:none;border-color:#d9e1ec}}
 @media(prefers-reduced-motion:no-preference){.head h2{animation:pop .35s ease}@keyframes pop{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -348,7 +366,7 @@ function evaluate(q,rows){
     if(sC.length<2){gS.push(q==='SPM'?pl(2-sC.length,'Science credit'):pl(2-sC.length,'Science subject')+' at Grade C');fx.add('sci')}
     meters=[{l:q==='SPM'?'Credits':'Grade C or better',v:`${cr.length} of 5`,ok:cr.length>=5},{l:'Mathematics',v:mC?mC.g:'—',ok:!!mC,f:1},{l:'Science subjects',v:`${sC.length} of 2`,ok:sC.length>=2,f:1}];
     if(q==='SPM'&&S.pass){const bm=L.find(x=>x.code==='1103'),sj=L.find(x=>x.code==='1249'),ok=!!bm&&bm.i<=8&&!!sj&&sj.i<=8;
-      const pc={ok,t:`Pass SPM (KPM): Bahasa Melayu and Sejarah at Grade E or better: BM ${bm?bm.g:'not entered'}, Sejarah ${sj?sj.g:'not entered'}`,s:(!bm||!sj)?'BM or Sejarah not entered':'BM or Sejarah not passed'};
+      const pc={ok,t:`Pass SPM: Bahasa Melayu and Sejarah at Grade E or better: BM ${bm?bm.g:'not entered'}, Sejarah ${sj?sj.g:'not entered'}`,s:(!bm||!sj)?'BM or Sejarah not entered':'BM or Sejarah not passed'};
       fia.unshift(pc);fis.unshift(pc);if(!ok){fx.add('bmsj');for(const[x,lab]of[[bm,'Bahasa Melayu'],[sj,'Sejarah']])if(!x||x.i>8){gA.unshift('a pass in '+lab);gS.unshift('a pass in '+lab)}}meters.push({l:'BM and Sejarah',v:ok?'Passed':(!bm||!sj)?'Missing':'Not passed',ok})}
     short=`${cr.length} at ${lvl}`;info=`${cr.length} ${q==='SPM'?'credit(s)':'subject(s) at Grade C or better'} from ${L.length} subject(s) entered.`;
     if(q==='SPM'){const p=L.map(x=>SPM_G[x.i][2]).filter(v=>v!=null).sort((a,b)=>a-b);
@@ -365,7 +383,7 @@ function steps(ev,gaps){const q=ev.q,f=new Set(ev.fx),out=[];
   if(q==='SPM'){
     if(f.has('bmsj')&&gaps.some(g=>/Bahasa Melayu|Sejarah/.test(g)))out.push('Sit SPM Ulangan (SPMU) for the failed subject. SPMU is run by Lembaga Peperiksaan mid-year and offers only Bahasa Melayu, Sejarah and Matematik; registration is through SPPAT (sppat.moe.gov.my).');
     if(f.has('mat')&&gaps.some(g=>/Matematik/.test(g)))out.push('Improve Matematik through SPM Ulangan (SPMU), which includes Matematik.');
-    if((f.has('sci')&&gaps.some(g=>/Science/.test(g)))||(f.has('more')&&gaps.some(g=>/credit/.test(g)&&!/Science|Matematik/.test(g))))out.push('Retake the other subjects in the next full SPM as a private candidate (calon persendirian), registered through Lembaga Peperiksaan.');
+    if((f.has('sci')&&gaps.some(g=>/Science/.test(g)))||(f.has('more')&&gaps.some(g=>/credit/.test(g)&&!/Science|Matematik/.test(g))))out.push('Retake the subjects that need a better grade in the next full SPM as a private candidate (calon persendirian), registered through Lembaga Peperiksaan.');
   }else if(q==='UEC')out.push('Retake the subject(s) in the next UEC sitting, then reapply with the new results.');
   else if(q==='OL')out.push('Retake the subject(s) in the next O-Level sitting, then reapply with the new results.');
   return out}
@@ -403,12 +421,19 @@ function renderRows(){const q=st.q;
   if(q!=='SPM')$('#dl').innerHTML=(Q[q].subjects||[]).map(s=>`<option value="${esc(s)}">`).join('');
   $('#spmNote').hidden=q!=='SPM';
   $('#rows').innerHTML=st.rows[q].map((r,i)=>`<div class="row" data-i="${i}">${q==='SPM'?`<select class="sub${spmCode(r.s)?'':' empty'}" aria-label="Subject ${i+1}">${Q.SPM.opt(spmCode(r.s)||r.s)}</select>`:`<input class="sub" list="dl" value="${esc(r.s)}" placeholder="Subject" aria-label="Subject ${i+1}">`}<select class="gr${r.g?'':' empty'}" aria-label="Grade ${i+1}"><option value="">Grade</option>${Q[q].grades.map((g,j)=>`<option value="${g}"${g===r.g?' selected':''}>${q==='SPM'?(g==='TH'?'TH (Absent)':`${g} (${SPM_G[j][1]})`):g}</option>`).join('')}</select><span class="tag">${tag(r,i)}</span><button type="button" class="x" aria-label="Remove subject ${i+1}">&times;</button></div>`).join('')}
+function checklist(ev){
+  if(ev.fia.status==='empty')return`<div class="empty-v">Choose each subject and its grade. The result, recommendation and checklist update as you go.</div>`;
+  if(ev.fia.status==='review')return`<article class="card review"><header><h3>Requirement checklist</h3></header><p class="note" style="margin-top:8px">${esc(ev.fia.checks[0].t)}.</p></article>`;
+  const mk=c=>c?`<span class="mk ${c.ok?'ok':'bad'}" aria-label="${c.ok?'Met':'Not met'}">${c.ok?'&#10003;':'&#10005;'}</span>`:`<span class="mk na" aria-label="Not required" title="Not required">–</span>`;
+  const split=t=>{const k=t.lastIndexOf(': ');return k<0?[t,'']:[t.slice(0,k),t.slice(k+2)]};
+  return`<article class="card"><header><h3>Requirement checklist</h3></header><table class="ct"><thead><tr><th>Requirement</th><th class="c">FIA</th><th class="c">FIS</th></tr></thead><tbody>${ev.fis.checks.map(c=>{const[l,d]=split(c.t);return`<tr><td>${esc(l)}${d?`<span class="dt">${esc(d)}</span>`:''}</td><td class="c">${mk(ev.fia.checks.includes(c)?c:null)}</td><td class="c">${mk(c)}</td></tr>`}).join('')}</tbody></table></article>`}
 function renderVerdict(){const rows=st.q==='OTHER'?[]:st.rows[st.q],ev=evaluate(st.q,rows),o=outcome(ev),rc=recommend(ev);
   const card=(t,c,r)=>`<article class="card ${r.status}"><header><h3>${t} <span style="color:var(--mute);font-weight:500">(${c})</span></h3><span class="pill">${LBL[r.status]}</span></header><ul>${r.checks.map(x=>`<li class="${x.ok===true?'ok':x.ok===false?'bad':'rv'}">${esc(x.t)}</li>`).join('')}</ul></article>`;
   const qn=st.q==='OTHER'?(st.oname||'Other qualification'):Q[st.q].label;
-  $('#verdict').innerHTML=`<div class="head"><p class="who">${esc(st.nm||'Unnamed student')}${st.sid?' · '+esc(st.sid):''} · ${esc(qn)}</p><h2>${o.t}</h2>${ev.info?`<p class="info">${esc(ev.info)}</p>`:''}${ev.meters&&ev.meters.length?`<div class="meters" style="--n:${ev.meters.length}">${ev.meters.map(x=>`<div class="meter ${x.ok?'ok':'no'}"><span>${esc(x.l)}${x.f?'<small>FIS</small>':''}</span><b>${x.ok?'&#10003; ':''}${esc(x.v)}</b></div>`).join('')}</div>`:''}<div class="acts"><button type="button" id="copySum">Copy summary</button></div></div>
+  $('#verdict').innerHTML=`<div class="head"><p class="who">${esc(st.nm||'Unnamed student')}${st.sid?' · '+esc(st.sid):''} · ${esc(qn)}</p><h2>${o.t}</h2>${o.k==='empty'?'':`<div class="prog"><span class="pp ${ev.fia.status}">FIA · ${LBL[ev.fia.status]}</span><span class="pp ${ev.fis.status}">FIS · ${LBL[ev.fis.status]}</span></div>`}${ev.info?`<p class="info">${esc(ev.info)}</p>`:''}<div class="acts"><button type="button" id="copySum">Copy summary</button>${top===self?'<button type="button" id="printBtn">Print</button>':''}</div></div>
   ${ev.pending?`<p class="warn">${ev.pending} subject(s) have no grade yet and are not counted.</p>`:''}${ev.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
-  <div class="cards">${rc?`<article class="card rec ${rc.k}"><header><h3>Recommendation</h3><span class="pill ${rc.k==='none'?'no':rc.k==='review'?'review':'yes'}">${esc(rc.pill)}</span></header><p class="lead">${esc(rc.lead)}</p><ul>${rc.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${rc.alt?`<p class="alt">${esc(rc.alt)}</p>`:''}${rc.gap&&rc.gap.length?`<div class="gl">${esc(rc.gapT)}</div><ul>${rc.gap.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}${rc.note?`<p class="alt">${esc(rc.note)}</p>`:''}${rc.steps&&rc.steps.length?`<div class="gl">Suggested next steps</div><ol>${rc.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}</article>`:''}${card('Foundation in Arts','FIA',ev.fia)}${card('Foundation in Science','FIS',ev.fis)}</div>`;
+  <div class="cards">${rc?`<article class="card rec ${rc.k}"><header><h3>Recommendation</h3><span class="pill ${rc.k==='none'?'no':rc.k==='review'?'review':'yes'}">${esc(rc.pill)}</span></header><p class="lead">${esc(rc.lead)}</p><ul>${rc.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${rc.alt?`<p class="alt">${esc(rc.alt)}</p>`:''}${rc.gap&&rc.gap.length?`<div class="gl">${esc(rc.gapT)}</div><ul>${rc.gap.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}${rc.note?`<p class="alt">${esc(rc.note)}</p>`:''}${rc.steps&&rc.steps.length?`<div class="gl">Suggested next steps</div><ol>${rc.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}</article>`:''}${checklist(ev)}</div>`;
+  const pb=$('#printBtn');if(pb)pb.onclick=()=>{try{print()}catch(e){}};
   $('#mtext').textContent=o.t;$('#mdot').className='dot '+o.k;
   $('#cnt').textContent=st.q==='OTHER'?'':`${ev.count||0} subject(s) with grades`;
   $('#copySum').onclick=e=>{const nm=r=>st.q==='SPM'&&spmCode(r.s)?BY[spmCode(r.s)].ms:r.s;
@@ -462,7 +487,7 @@ function parse(text){const ls=text.replace(/\r/g,'').split('\n').filter(l=>l.tri
     row.push(f.trim());out.push(row)}
   if(/name/i.test(out[0][0]||'')&&/qual/i.test(out[0].join(' ')))out.shift();return out}
 function qualOf(s){const n=norm(s);if(/^(spm|spvm)\b/.test(n))return'SPM';if(/^uec\b/.test(n))return'UEC';if(/^(o level|gce o|olevel)/.test(n))return'OL';return'OTHER'}
-let bres=[],bfilter='all';
+let bres=[],bfilter='all',bq='';
 function runBatch(){const rows=parse($('#bin').value);
   $('#bcount').textContent=`${rows.length} student row(s)`;
   bres=rows.map(r=>{const q=qualOf(r[2]),subs=[];for(let i=3;i<r.length;i+=2)if(r[i]||r[i+1])subs.push({s:r[i]||'',g:r[i+1]||''});
@@ -476,8 +501,10 @@ function renderBatch(){if(!bres.length){$('#bout').innerHTML='<p class="note">No
   const F=[['all','All'],['fis','FIS and FIA'],['fia','FIA only'],['no','Not eligible'],['rv','Review']];
   const pill=s=>`<span class="pill ${s}">${LBL[s]}</span>`;
   $('#bout').innerHTML=`<div class="stats">${[[c.all,'Students checked'],[c.fis,'Eligible for FIS (and FIA)'],[c.fia,'Eligible for FIA only'],[c.no,'Not eligible'],[c.rv,'Need equivalence review']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
-  <div class="chips">${F.map(([k,l])=>`<button type="button" class="ghost" data-f="${k}" aria-pressed="${bfilter===k}">${l}</button>`).join('')}<span class="sp"></span><button type="button" id="bcopy">Copy results for Sheets</button></div>
-  <div class="tbl"><table class="stack"><thead><tr><th>Student</th><th>ID</th><th>Qualification</th><th>Count</th><th>FIA</th><th>FIS</th><th>Recommendation</th><th>Notes</th></tr></thead><tbody>${bres.filter(show).map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.id)}</td><td>${esc(r.ql)}</td><td style="white-space:nowrap">${esc(r.ev.short)}</td><td>${pill(r.ev.fia.status)}</td><td>${pill(r.ev.fis.status)}</td><td>${esc(r.rec)}</td><td>${esc(r.notes)}</td></tr>`).join('')||'<tr><td colspan="8">No students in this group.</td></tr>'}</tbody></table></div>`;
+  <div class="chips">${F.map(([k,l])=>`<button type="button" class="ghost" data-f="${k}" aria-pressed="${bfilter===k}">${l}</button>`).join('')}<input class="bsearch" id="bq" type="search" placeholder="Search name or ID" aria-label="Search name or ID"><span class="sp"></span><button type="button" id="bcopy">Copy results for Sheets</button></div><div id="btable"></div>`;
+  $('#bq').value=bq;$('#bq').oninput=e=>{bq=e.target.value;table()};
+  const table=()=>{const s=norm(bq),rows=bres.filter(show).filter(r=>!s||norm(r.name+' '+r.id).includes(s));$('#btable').innerHTML=`
+  <div class="tbl"><table class="stack"><thead><tr><th>Student</th><th>ID</th><th>Qualification</th><th>Count</th><th>FIA</th><th>FIS</th><th>Recommendation</th><th>Notes</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.id)}</td><td>${esc(r.ql)}</td><td style="white-space:nowrap">${esc(r.ev.short)}</td><td>${pill(r.ev.fia.status)}</td><td>${pill(r.ev.fis.status)}</td><td>${esc(r.rec)}</td><td>${esc(r.notes)}</td></tr>`).join('')||'<tr><td colspan="8">No students match.</td></tr>'}</tbody></table></div>`};table();
   $('#bout').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{bfilter=b.dataset.f;renderBatch()});
   $('#bcopy').onclick=e=>{const t=v=>String(v).replace(/[\t\n]/g,' ');copy(['Name\tID\tQualification\tCount\tFIA\tFIS\tOutcome\tRecommendation\tNotes',...bres.map(r=>[r.name,r.id,r.ql,r.ev.short,LBL[r.ev.fia.status],LBL[r.ev.fis.status],r.o.s,r.rec,r.notes].map(t).join('\t'))].join('\n'),e.target)}}
 $('#bin').value=store.batch??SAMPLE;$('#bnote').hidden=store.batch!=null&&store.batch!==SAMPLE;
